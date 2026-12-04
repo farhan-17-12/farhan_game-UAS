@@ -1,17 +1,18 @@
-# game_app
-
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Free Game Explorer (game_app)Aplikasi mobile katalog game gratis berbasis Flutter yang memanfaatkan FreeToGame REST API untuk menyajikan daftar permainan gratis secara real-time, lengkap dengan fitur pencarian, filter dinamis, penyimpanan daftar favorit lokal, dan notifikasi sistem.Proyek ini dikembangkan secara bertahap untuk memenuhi tugas Ujian Tengah Semester (UTS) dan Ujian Akhir Semester (UAS) mata kuliah Praktikum Pemrograman Mobile — Jurusan Teknik Informatika, Fakultas Sains dan Teknologi, UIN Maulana Malik Ibrahim Malang.Identitas MahasiswaNama: Achmad Farhan MaulanaNIM: 240605110058Mata Kuliah: Praktikum Pemrograman MobileDosen Pengampu: A'la Syauqi, M.KomRingkasan Pengembangan (UTS ke UAS)Aplikasi ini merupakan kelanjutan dari proyek UTS dengan peningkatan arsitektur, penambahan halaman dinamis, penyimpanan lokal, serta integrasi notifikasi:AspekTahap UTSTahap UAS (Saat Ini)Arsitektur FolderStruktur dasar 3 folder (models, screens, services)Pola MVVM (model, view, viewmodel)Jumlah Halaman2 Halaman (GameListScreen, GameDetailScreen)4 Halaman terhubung melalui BottomNavigationBar (Home, Explore, Favorit, dan Detail)Pengambilan Data APIMengambil seluruh daftar game dari satu endpoint (/api/games)Fetch dinamis berdasarkan parameter ?platform= & ?category=, serta endpoint detail spesifik (/api/game?id=)Kelengkapan InformasiThumbnail, judul, genre, platform, deskripsi singkatDitambahkan Minimum System Requirements (OS, CPU, RAM, GPU, Storage) dan galeri screenshotPenyimpanan DataBelum mendukung penyimpanan lokalImplementasi shared_preferences untuk menyimpan daftar Game Favorit secara persistenNotifikasiBelum terdapat fitur notifikasiImplementasi flutter_local_notifications dan SnackBar interaktif saat menyimpan game favoritFitur Utama AplikasiSaran Game Gratis (Home)Menampilkan daftar katalog game gratis secara dinamis dari FreeToGame API menggunakan FutureBuilder dan ListView.builder.Dilengkapi tombol ikon hati (Favorite) pada setiap kartu game untuk menyimpan atau menghapus game dari daftar favorit secara langsung.Filter & Pencarian Dinamis (Explore)Bilah pencarian judul game secara real-time.Filter dinamis ke server REST API berdasarkan Platform (All, PC, Browser) dan Kategori/Genre (All, MMORPG, Shooter, Strategy, MOBA, Racing, Sports).Detail Informasi & Spesifikasi Sistem (Detail)Menampilkan banner permainan, deskripsi lengkap, galeri screenshot, developer, publisher, tanggal rilis, serta Minimum System Requirements (OS, Processor, Memory, Graphics, Storage).Koleksi Game Favorit (Favorit)Menyimpan daftar game favorit pengguna ke penyimpanan lokal perangkat menggunakan shared_preferences sehingga tetap tersimpan meski aplikasi ditutup.Mendukung navigasi kembali ke halaman detail maupun penghapusan item favorit.Notifikasi LokalMengirimkan notifikasi sistem Android melalui flutter_local_notifications dan pesan SnackBar setiap kali pengguna menambahkan game ke daftar favorit.Struktur Direktori (lib/)lib/
+├── model/
+│   ├── detailgame.dart          # Model data detail game & spesifikasi minimum sistem
+│   ├── detailgame.g.dart        # Generated code serialisasi JSON
+│   └── game.dart                # Model data item game + metode konversi toJson()
+├── view/
+│   ├── detail.dart              # Halaman detail informasi & spesifikasi perangkat
+│   ├── explore.dart             # Halaman pencarian & filter dinamis (Platform & Kategori)
+│   ├── favorite.dart            # Halaman koleksi game favorit tersimpan
+│   └── home.dart                # Halaman utama Saran Game Gratis
+├── viewmodel/
+│   ├── favorite_viewmodel.dart  # Pengelolaan SharedPreferences & Local Notification
+│   └── fetchgame.dart           # Layanan HTTP GET dinamis ke FreeToGame REST API
+└── main.dart                    # Entry point aplikasi, inisialisasi notifikasi & BottomNavigationBar
+Teknologi & Package yang DigunakanFramework: Flutter SDK (Dart)REST API: FreeToGame APIPackages (pubspec.yaml):http: ^1.2.0 — Komunikasi HTTP asinkron dengan server REST API.shared_preferences: ^2.3.2 — Penyimpanan data game favorit secara lokal.flutter_local_notifications: ^17.2.2 — Menampilkan notifikasi lokal pada perangkat Android.readmore: ^3.0.0 — Mengatur tampilan teks deskripsi panjang pada halaman detail.Cara Menjalankan ProjectClone repositori ini:git clone https://github.com/farhan-17-12/farhan_game-UAS.git
+cd farhan_game-UAS
+Unduh seluruh dependensi package:flutter pub get
+Jalankan aplikasi pada emulator atau perangkat Android:flutter run
